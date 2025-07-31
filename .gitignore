@@ -48,3 +48,41 @@ Thumbs.db
 *.mov
 *.wmv
 
+# previous
+
+chroma.sqlite3
+/[0-9a-fA-F-]*/
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+/venv
+
+# Environment files
+.env
+*.env
+
+# SQLite and local DBs
+*.sqlite3
+*.db
+
+# Logs
+*.log
+app.log
+logs/
+
+# MacOS / Windows
+.DS_Store
+Thumbs.db
+
+# System-generated UUID-named folders (your pattern)
+[0-9a-fA-F-]*/
+
+# VSCode / IDE
+.vscode/
+.idea/
