@@ -4,7 +4,7 @@ const getApiBaseUrl = () => {
   
   // Production detection
   if (hostname === 'ai.iconnectgroup.com' || hostname.endsWith('.iconnectgroup.com')) {
-    return `${protocol}//aiapi.iconnectgroup.com`;
+    return `${protocol}//apiai.iconnectgroup.com`;
   }
   
   // Development defaults

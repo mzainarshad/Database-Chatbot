@@ -10,7 +10,7 @@ def configure_cors(app):
         "https://ai.iconnectgroup.com",
         "https://www.ai.iconnectgroup.com"
     ]
-    PRODUCTION_BACKEND = "aiapi.iconnectgroup.com"
+    PRODUCTION_BACKEND = "apiai.iconnectgroup.com"
     
     # Development origins
     DEV_ORIGINS = [
