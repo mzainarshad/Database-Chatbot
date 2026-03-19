@@ -11,9 +11,10 @@ export const getLogin = () => {
   return Cookies.get(COOKIE_Login_NAME);
 };
 
-export function saveLoginInfo(userLogin) {
+export function saveLoginInfo(userLogin, ContactID) {
   const cookieLoginData = {
-    user_Login: userLogin
+    user_Login: userLogin,
+    ContactID: ContactID
   };
   Cookies.set(COOKIE_Login_NAME, JSON.stringify(cookieLoginData), { expires: 1 });
 }
@@ -61,44 +62,55 @@ export function getLoginInfo() {
 }
 
 export function getUserLoginValueFromCookie() {
- if(getLogin()){
-try {
-    var login = getLogin();
-    const parsed = JSON.parse(login);
-    return parsed.user_Login;
-    
-  } catch (error) {
-    console.error('Error decoding user login:', error);
-    return null;
+  if (getLogin()) {
+    try {
+      var login = getLogin();
+      const parsed = JSON.parse(login);
+      return parsed.user_Login;
+
+    } catch (error) {
+      console.error('Error decoding user login:', error);
+      return null;
+    }
   }
- }
-  
+
+}
+
+export function getContactValueFromCookie() {
+  if (getLogin()) {
+    try {
+      var login = getLogin();
+      const parsed = JSON.parse(login);
+      return parseInt(parsed.ContactID, 10);
+
+    } catch (error) {
+      console.error('Error decoding user login:', error);
+      return null;
+    }
+  }
+
 }
 
 export function getTokenFromCookie() {
-  if(getToken()){
-      try {
-    // 1. Get the token cookie 
-    // (assuming it's stored similarly to login)
-    const tokenData = getToken(); // Make sure this gets your token cookie
-    
-    // 2. Parse the JSON
-    const parsed = JSON.parse(tokenData);
-    
-    // 3. Return the user_token
-    return parsed.user_token;
-    
-  } catch (error) {
-    console.error('Error decoding user token:', error);
-    return null;
-  }
+  if (getToken()) {
+    try {
+      const tokenData = getToken();
+
+      const parsed = JSON.parse(tokenData);
+
+      return parsed.user_token;
+
+    } catch (error) {
+      console.error('Error decoding user token:', error);
+      return null;
     }
-  
+  }
+
 }
 
 export function getCookie(name) {
   if (typeof document === 'undefined') return null;
-  
+
   const value = `; ${document.cookie}`;
   const parts = value.split(`; ${name}=`);
   if (parts.length === 2) return parts.pop().split(';').shift();
